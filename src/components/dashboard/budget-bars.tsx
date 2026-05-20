@@ -12,12 +12,13 @@ export function BudgetBars({
       {rows.map((row) => {
         const meta = getCategoryMeta(row.category);
         const Icon = meta.icon;
-        const statusColor = row.percent >= 100 ? "bg-[#FF8F88]" : row.percent >= 80 ? "bg-yellow-300" : "bg-green-400";
+        const statusColor =
+          row.percent >= 100 ? "bg-[#ff6b6b]" : row.percent >= 80 ? "bg-yellow-300" : "bg-gradient-to-r from-softly-cyan to-softly-violet";
         return (
           <div
             key={row.category}
-            className={`rounded-3xl p-4 shadow-soft transition hover:scale-[1.01] ${
-              row.percent >= 80 ? "bg-softly-peach/70" : "bg-white"
+            className={`rounded-3xl border border-white/5 p-4 shadow-soft transition hover:scale-[1.01] ${
+              row.percent >= 80 ? "bg-softly-coral/10" : "bg-white/5"
             }`}
           >
             <div className="mb-2 flex items-center justify-between gap-3">
@@ -31,7 +32,7 @@ export function BudgetBars({
                 {formatCurrency(row.spent)} / {formatCurrency(row.limit)}
               </span>
             </div>
-            <div className="h-3 overflow-hidden rounded-full bg-stone-100" aria-label={`${meta.label} ${formatPercent(row.percent)}`}>
+            <div className="h-3 overflow-hidden rounded-full bg-white/10" aria-label={`${meta.label} ${formatPercent(row.percent)}`}>
               <div className={`h-full rounded-full transition-all duration-700 ${statusColor}`} style={{ width: `${Math.min(row.percent, 100)}%` }} />
             </div>
           </div>

@@ -6,9 +6,11 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants = {
-  primary: "bg-softly-coral text-white shadow-soft hover:scale-[1.03] hover:shadow-soft-deep",
-  secondary: "border border-stone-200 bg-white text-softly-text shadow-soft hover:scale-[1.03] hover:border-softly-coral",
-  ghost: "text-softly-muted hover:scale-[1.03] hover:bg-white hover:text-softly-text",
+  primary:
+    "bg-gradient-to-r from-softly-coral to-softly-violet text-white shadow-soft hover:scale-[1.03] hover:shadow-soft-deep",
+  secondary:
+    "border border-white/10 bg-white/5 text-softly-text shadow-soft backdrop-blur-md hover:scale-[1.03] hover:border-white/20 hover:bg-white/10",
+  ghost: "text-softly-muted hover:scale-[1.03] hover:bg-white/10 hover:text-softly-text",
 };
 
 export function Button({ className = "", variant = "primary", children, ...props }: ButtonProps) {

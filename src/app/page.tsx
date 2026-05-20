@@ -2,23 +2,35 @@ import Link from "next/link";
 import { ArrowRight, Bot, ShieldCheck, Sparkles, WalletCards } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FloatingBlobs } from "@/components/ui/floating-blobs";
-import { LiquidEther } from "@/components/ui/LiquidEther";
+import { PrismaticBackground } from "@/components/ui/prismatic-background";
 import { Reveal } from "@/components/ui/reveal";
 
 const features = [
-  { icon: Bot, title: "Data-backed chat", text: "Ask where your money is going and get answers grounded in spending history." },
-  { icon: WalletCards, title: "Budget control", text: "Track category limits, warning zones, and monthly cashflow in one place." },
-  { icon: ShieldCheck, title: "Privacy-first path", text: "Built for Firebase rules, user-owned data, and secure server-side AI calls." },
+  {
+    icon: Bot,
+    title: "Data-backed chat",
+    text: "Ask where your money is going and get answers grounded in spending history.",
+  },
+  {
+    icon: WalletCards,
+    title: "Budget control",
+    text: "Track category limits, warning zones, and monthly cashflow in one place.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Privacy-first path",
+    text: "Built for Firebase rules, user-owned data, and secure server-side AI calls.",
+  },
 ];
 
 export default function LandingPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-softly-background px-5 py-6 md:px-10">
-      <FloatingBlobs />
-      <nav className="fixed left-1/2 top-5 z-40 flex w-[min(920px,calc(100%-2rem))] -translate-x-1/2 items-center justify-between rounded-full border border-white/70 bg-white/70 px-5 py-3 shadow-soft backdrop-blur-xl">
+    <main className="relative min-h-screen overflow-hidden bg-[#1A1A1B] px-5 py-6 md:px-10">
+      <PrismaticBackground variant="hero" />
+
+      <nav className="glass-nav fixed left-1/2 top-5 z-40 flex w-[min(920px,calc(100%-2rem))] -translate-x-1/2 items-center justify-between rounded-full px-5 py-3 shadow-soft">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold text-softly-text">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-softly-coral">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-softly-coral to-softly-violet">
             <span className="h-2 w-2 rounded-full bg-white" />
           </span>
           FinBot
@@ -30,28 +42,21 @@ export default function LandingPage() {
         </Button>
       </nav>
 
-      <section className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-10 overflow-hidden py-28 lg:grid-cols-[1.05fr_.95fr]">
-        <div className="absolute inset-0 z-0 opacity-60">
-          <LiquidEther
-            colors={["#FFB7B2", "#E8EFE8", "#EFEDF4"]}
-            mouseForce={18}
-            cursorSize={120}
-            autoDemo={true}
-            autoSpeed={0.4}
-            resolution={0.5}
-            BFECC={true}
-          />
-        </div>
-        <Reveal className="relative z-10 text-center lg:text-left">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-softly-muted shadow-soft backdrop-blur">
-            <Sparkles size={14} />
+      <section className="relative z-10 mx-auto grid min-h-screen max-w-7xl items-center gap-10 py-28 lg:grid-cols-[1.05fr_.95fr]">
+        <Reveal className="text-center lg:text-left">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70 shadow-soft backdrop-blur-md">
+            <Sparkles size={14} className="text-softly-cyan" />
             AI Personal Finance Advisor
           </p>
-          <h1 className="text-6xl font-bold leading-[0.95] tracking-tight text-softly-text md:text-8xl">
-            Know your money. <span className="font-reenie text-[1.25em] font-normal text-softly-coral">smarter.</span>
+          <h1 className="text-6xl font-medium leading-[0.95] tracking-tight text-white md:text-8xl">
+            Know your money.{" "}
+            <span className="bg-gradient-to-r from-softly-coral via-softly-violet to-softly-cyan bg-clip-text font-reenie text-[1.25em] font-normal text-transparent">
+              smarter.
+            </span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-softly-muted lg:mx-0">
-            A warm, low-stress finance workspace with manual spending entry, category budgets, savings goals, analytics, and a conversational advisor ready for OpenAI.
+            A premium finance workspace with manual spending entry, category budgets, savings goals, analytics, and a
+            conversational advisor powered by real data.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Button>
@@ -65,17 +70,17 @@ export default function LandingPage() {
           </div>
         </Reveal>
 
-        <Reveal className="relative z-10 space-y-4">
+        <Reveal className="space-y-4">
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
-              <Card key={feature.title} className="rounded-3xl bg-white/80 p-5 backdrop-blur-xl">
+              <Card key={feature.title} className="rounded-3xl p-5">
                 <div className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-softly-coral/25 text-softly-text">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-softly-coral/30 to-softly-violet/30 text-softly-text">
                     <Icon size={20} />
                   </span>
                   <div>
-                    <h2 className="font-bold text-softly-text">{feature.title}</h2>
+                    <h2 className="font-semibold text-softly-text">{feature.title}</h2>
                     <p className="mt-2 text-sm leading-6 text-softly-muted">{feature.text}</p>
                   </div>
                 </div>

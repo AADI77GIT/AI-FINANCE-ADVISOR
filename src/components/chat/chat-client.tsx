@@ -89,7 +89,9 @@ export function ChatClient() {
               ) : null}
               <div
                 className={`max-w-[780px] rounded-3xl px-5 py-3 text-sm leading-6 ${
-                  isUser ? "bg-softly-coral text-white" : "bg-white text-softly-text shadow-soft"
+                  isUser
+                    ? "bg-gradient-to-r from-softly-coral to-softly-violet text-white"
+                    : "border border-white/10 bg-white/5 text-softly-text shadow-soft"
                 }`}
               >
                 {message.content}
@@ -100,7 +102,7 @@ export function ChatClient() {
         {isLoading ? <p className="text-sm text-softly-muted">FinBot is thinking...</p> : null}
       </div>
 
-      <div className="border-t border-stone-200 p-4">
+      <div className="border-t border-white/10 p-4">
         {messages.length === 1 ? (
           <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
             {suggestedPrompts.map((prompt) => (
@@ -108,7 +110,7 @@ export function ChatClient() {
                 key={prompt}
                 type="button"
                 onClick={() => void send(prompt)}
-                className="focus-ring shrink-0 rounded-full border border-stone-200 bg-white px-3 py-2 text-xs text-softly-muted transition hover:bg-softly-coral hover:text-white"
+                className="focus-ring shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-softly-muted transition hover:border-softly-coral/50 hover:bg-softly-coral/20 hover:text-white"
               >
                 {prompt}
               </button>
@@ -119,7 +121,7 @@ export function ChatClient() {
           <input
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            className="focus-ring min-h-11 flex-1 rounded-full border border-stone-200 bg-white px-4 text-sm text-softly-text placeholder:text-stone-400"
+            className="focus-ring min-h-11 flex-1 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-softly-text placeholder:text-white/35"
             placeholder="Ask FinBot about your spending..."
           />
           <Button type="submit" disabled={!canSend} className="px-4">

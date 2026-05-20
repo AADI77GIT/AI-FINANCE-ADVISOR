@@ -14,7 +14,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FloatingBlobs } from "@/components/ui/floating-blobs";
+import { PrismaticBackground } from "@/components/ui/prismatic-background";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
@@ -30,11 +30,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-softly-background lg:grid lg:grid-cols-[240px_1fr]">
-      <FloatingBlobs />
-      <aside className="fixed inset-y-0 left-0 z-20 hidden border-r border-stone-200/70 bg-softly-background/90 px-4 py-6 backdrop-blur-xl lg:block">
+    <div className="relative min-h-screen overflow-hidden bg-[#1A1A1B] lg:grid lg:grid-cols-[240px_1fr]">
+      <PrismaticBackground variant="app" />
+
+      <aside className="glass-nav fixed inset-y-0 left-0 z-20 hidden border-r border-white/10 px-4 py-6 lg:block">
         <Link href="/dashboard" className="mb-8 flex items-center gap-3 px-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-softly-coral">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-softly-coral to-softly-violet">
             <span className="h-2.5 w-2.5 rounded-full bg-white" />
           </span>
           <span>
@@ -51,7 +52,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm transition ${
-                  isActive ? "rounded-full bg-softly-coral/80 text-softly-text" : "text-softly-muted hover:rounded-full hover:bg-white hover:text-softly-text"
+                  isActive
+                    ? "rounded-full bg-gradient-to-r from-softly-coral/90 to-softly-violet/80 text-white"
+                    : "text-softly-muted hover:rounded-full hover:bg-white/10 hover:text-softly-text"
                 }`}
               >
                 <Icon size={18} />
@@ -68,9 +71,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Button>
       </aside>
 
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-stone-200/70 bg-softly-background/90 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <header className="glass-nav sticky top-0 z-10 flex items-center justify-between border-b border-white/10 px-4 py-3 lg:hidden">
         <Link href="/dashboard" className="flex items-center gap-2 text-xl font-bold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-softly-coral">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-softly-coral to-softly-violet">
             <span className="h-2 w-2 rounded-full bg-white" />
           </span>
           FinBot
@@ -80,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="relative z-0 pb-24 lg:col-start-2 lg:pb-0">{children}</main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-stone-200/70 bg-white/90 px-2 py-2 backdrop-blur-xl lg:hidden">
+      <nav className="glass-nav fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-white/10 px-2 py-2 lg:hidden">
         {navItems.slice(0, 5).map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;
@@ -89,7 +92,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center gap-1 rounded-md px-2 py-2 text-[11px] ${
-                isActive ? "bg-softly-coral/70 text-softly-text" : "text-softly-muted"
+                isActive
+                  ? "bg-gradient-to-r from-softly-coral/80 to-softly-violet/70 text-white"
+                  : "text-softly-muted"
               }`}
             >
               <Icon size={19} />

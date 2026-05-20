@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${outfit.variable} ${reenieBeanie.variable}`}>
-      <body className="bg-softly-background font-sans text-softly-text antialiased">
+      <body className="bg-[#1A1A1B] font-sans text-softly-text antialiased">
         {children}
         <GrainOverlay />
       </body>

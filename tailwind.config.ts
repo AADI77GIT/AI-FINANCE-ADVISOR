@@ -6,18 +6,20 @@ const config: Config = {
     extend: {
       colors: {
         softly: {
-          background: "#FDFCF8",
-          sage: "#E8EFE8",
-          lavender: "#EFEDF4",
-          coral: "#FFB7B2",
-          peach: "#FFE4E1",
-          text: "#292524",
-          muted: "#78716C",
+          background: "#1A1A1B",
+          sage: "#2A2A2E",
+          lavender: "#3D3D45",
+          coral: "#ff007a",
+          violet: "#4d3dff",
+          cyan: "#00d2ff",
+          peach: "#ff4d8a",
+          text: "#FAFAFA",
+          muted: "rgba(250, 250, 250, 0.55)",
         },
         ink: {
-          primary: "#292524",
-          muted: "#78716C",
-          dim: "#A8A29E",
+          primary: "#FAFAFA",
+          muted: "rgba(250, 250, 250, 0.55)",
+          dim: "rgba(250, 250, 250, 0.35)",
         },
       },
       fontFamily: {
@@ -26,8 +28,9 @@ const config: Config = {
         mono: ["Cascadia Code", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        soft: "0 4px 20px -2px rgba(0,0,0,0.05)",
-        "soft-deep": "0 18px 45px -18px rgba(41,37,36,0.22)",
+        soft: "0 4px 24px -4px rgba(0,0,0,0.45)",
+        "soft-deep": "0 40px 100px rgba(0,0,0,0.5)",
+        prismatic: "0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)",
       },
       borderRadius: {
         "4xl": "2rem",
