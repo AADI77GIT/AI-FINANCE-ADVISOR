@@ -1,22 +1,38 @@
 "use client";
+/**
+ * PrismaticBurst Component
+ * A high-performance WebGL background effect using OGL.
+ * Features customizable rays, colors, and 3D rotation animations.
+ */
 
-import React, { useEffect, useRef } from "react";
-import { Renderer, Program, Mesh, Triangle, Texture } from "ogl";
+import React, { useEffect, useRef } from 'react';
+import { Renderer, Program, Mesh, Triangle, Texture } from 'ogl';
 
 export type Offset = { x?: number | string; y?: number | string };
-export type AnimationType = "rotate" | "rotate3d" | "hover";
+export type AnimationType = 'rotate' | 'rotate3d' | 'hover';
 
 export interface PrismaticBurstProps {
+  /** Intensity of the light rays */
   intensity?: number;
+  /** Speed of the animation */
   speed?: number;
+  /** Type of animation logic */
   animationType?: AnimationType;
+  /** Array of hex colors for the gradient */
   colors?: string[];
+  /** Distort amount for the rays */
   distort?: number;
+  /** Pause the animation */
   paused?: boolean;
+  /** Offset of the center point */
   offset?: Offset;
+  /** Smoothness of the hover reaction (0-1) */
   hoverDampness?: number;
+  /** Number of discrete rays to render */
   rayCount?: number;
-  mixBlendMode?: React.CSSProperties["mixBlendMode"] | "none";
+  /** CSS mix-blend-mode for the canvas */
+  mixBlendMode?: React.CSSProperties['mixBlendMode'] | 'none';
+  /** Optional class name for the container */
   className?: string;
 }
 
@@ -181,11 +197,9 @@ void main(){
 
 const hexToRgb01 = (hex: string): [number, number, number] => {
   let h = hex.trim();
-  if (h.startsWith("#")) h = h.slice(1);
+  if (h.startsWith('#')) h = h.slice(1);
   if (h.length === 3) {
-    const r = h[0],
-      g = h[1],
-      b = h[2];
+    const r = h[0], g = h[1], b = h[2];
     h = r + r + g + g + b + b;
   }
   const intVal = parseInt(h, 16);
@@ -198,24 +212,24 @@ const hexToRgb01 = (hex: string): [number, number, number] => {
 
 const toPx = (v: number | string | undefined): number => {
   if (v == null) return 0;
-  if (typeof v === "number") return v;
+  if (typeof v === 'number') return v;
   const s = String(v).trim();
-  const num = parseFloat(s.replace("px", ""));
+  const num = parseFloat(s.replace('px', ''));
   return isNaN(num) ? 0 : num;
 };
 
 export function PrismaticBurst({
   intensity = 2,
   speed = 0.5,
-  animationType = "rotate3d",
+  animationType = 'rotate3d',
   colors,
   distort = 0,
   paused = false,
   offset = { x: 0, y: 0 },
   hoverDampness = 0.25,
   rayCount = 24,
-  mixBlendMode = "lighten",
-  className = "",
+  mixBlendMode = 'lighten',
+  className = ""
 }: PrismaticBurstProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const programRef = useRef<Program | null>(null);
@@ -245,11 +259,11 @@ export function PrismaticBurst({
     rendererRef.current = renderer;
     const gl = renderer.gl;
 
-    gl.canvas.style.position = "absolute";
-    gl.canvas.style.inset = "0";
-    gl.canvas.style.width = "100%";
-    gl.canvas.style.height = "100%";
-    gl.canvas.style.mixBlendMode = mixBlendMode && mixBlendMode !== "none" ? mixBlendMode : "";
+    gl.canvas.style.position = 'absolute';
+    gl.canvas.style.inset = '0';
+    gl.canvas.style.width = '100%';
+    gl.canvas.style.height = '100%';
+    gl.canvas.style.mixBlendMode = mixBlendMode && mixBlendMode !== 'none' ? mixBlendMode : '';
     container.appendChild(gl.canvas);
 
     const white = new Uint8Array([255, 255, 255, 255]);
@@ -258,7 +272,7 @@ export function PrismaticBurst({
       width: 1,
       height: 1,
       generateMipmaps: false,
-      flipY: false,
+      flipY: false
     });
     gradientTex.minFilter = gl.LINEAR;
     gradientTex.magFilter = gl.LINEAR;
@@ -281,8 +295,8 @@ export function PrismaticBurst({
         uOffset: { value: [0, 0] as [number, number] },
         uGradient: { value: gradientTex },
         uNoiseAmount: { value: 0.8 },
-        uRayCount: { value: rayCount },
-      },
+        uRayCount: { value: rayCount }
+      }
     });
     programRef.current = program;
 
@@ -297,8 +311,13 @@ export function PrismaticBurst({
       program.uniforms.uResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight];
     };
 
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    let ro: ResizeObserver | null = null;
+    if ('ResizeObserver' in window) {
+      ro = new ResizeObserver(resize);
+      ro.observe(container);
+    } else {
+      window.addEventListener('resize', resize);
+    }
     resize();
 
     const onPointer = (e: PointerEvent) => {
@@ -307,15 +326,18 @@ export function PrismaticBurst({
       const y = (e.clientY - rect.top) / Math.max(rect.height, 1);
       mouseTargetRef.current = [Math.min(Math.max(x, 0), 1), Math.min(Math.max(y, 0), 1)];
     };
-    container.addEventListener("pointermove", onPointer, { passive: true });
+    container.addEventListener('pointermove', onPointer, { passive: true });
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]) isVisibleRef.current = entries[0].isIntersecting;
-      },
-      { root: null, threshold: 0.01 },
-    );
-    io.observe(container);
+    let io: IntersectionObserver | null = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        entries => {
+          if (entries[0]) isVisibleRef.current = entries[0].isIntersecting;
+        },
+        { root: null, threshold: 0.01 }
+      );
+      io.observe(container);
+    }
 
     let raf = 0;
     let last = performance.now();
@@ -350,21 +372,22 @@ export function PrismaticBurst({
 
     return () => {
       cancelAnimationFrame(raf);
-      container.removeEventListener("pointermove", onPointer);
-      ro.disconnect();
-      io.disconnect();
+      container.removeEventListener('pointermove', onPointer);
+      ro?.disconnect();
+      if (!ro) window.removeEventListener('resize', resize);
+      io?.disconnect();
       try {
         if (container && gl.canvas) container.removeChild(gl.canvas);
-      } catch {
-        /* canvas may already be detached */
+      } catch (e) {
+        void e;
       }
       meshRef.current = null;
       programRef.current = null;
       try {
         const glCtx = rendererRef.current?.gl;
         if (glCtx && gradTexRef.current?.texture) glCtx.deleteTexture(gradTexRef.current.texture);
-      } catch {
-        /* ignore WebGL cleanup errors */
+      } catch (e) {
+        void e;
       }
       rendererRef.current = null;
       gradTexRef.current = null;
@@ -374,8 +397,7 @@ export function PrismaticBurst({
   useEffect(() => {
     const canvas = rendererRef.current?.gl?.canvas as HTMLCanvasElement | undefined;
     if (canvas) {
-      canvas.style.mixBlendMode =
-        mixBlendMode && mixBlendMode !== "none" ? (mixBlendMode as string) : "";
+      canvas.style.mixBlendMode = mixBlendMode && mixBlendMode !== 'none' ? (mixBlendMode as string) : '';
     }
   }, [mixBlendMode]);
 
@@ -390,11 +412,11 @@ export function PrismaticBurst({
     const animTypeMap: Record<AnimationType, number> = {
       rotate: 0,
       rotate3d: 1,
-      hover: 2,
+      hover: 2
     };
-    program.uniforms.uAnimType.value = animTypeMap[animationType ?? "rotate3d"];
-    program.uniforms.uDistort.value = typeof distort === "number" ? distort : 0;
-
+    program.uniforms.uAnimType.value = animTypeMap[animationType ?? 'rotate3d'];
+    program.uniforms.uDistort.value = typeof distort === 'number' ? distort : 0;
+    
     const ox = toPx(offset?.x);
     const oy = toPx(offset?.y);
     program.uniforms.uOffset.value = [ox, oy];
@@ -422,6 +444,8 @@ export function PrismaticBurst({
   }, [intensity, speed, animationType, colors, distort, offset, rayCount]);
 
   return (
-    <div className={`relative h-full w-full overflow-hidden ${className}`} ref={containerRef} />
+    <div className={\`w-full h-full relative overflow-hidden \${className}\`} ref={containerRef} />
   );
 }
+
+export default PrismaticBurst;

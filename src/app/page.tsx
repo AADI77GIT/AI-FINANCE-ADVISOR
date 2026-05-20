@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Bot, ShieldCheck, Sparkles, WalletCards } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { PrismaticBackground } from "@/components/ui/prismatic-background";
+import { PrismaticBurst } from "@/components/ui/prismatic-burst";
 import { Reveal } from "@/components/ui/reveal";
 
 const features = [
@@ -26,7 +26,20 @@ const features = [
 export default function LandingPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#1A1A1B] px-5 py-6 md:px-10">
-      <PrismaticBackground variant="hero" />
+      <div className="absolute inset-0 z-0">
+        <PrismaticBurst
+          animationType="rotate3d"
+          intensity={1.8}
+          speed={0.4}
+          distort={1.2}
+          paused={false}
+          offset={{ x: 0, y: 0 }}
+          hoverDampness={0.25}
+          rayCount={32}
+          mixBlendMode="lighten"
+          colors={['#ff007a', '#4d3dff', '#ffffff', '#00d2ff']}
+        />
+      </div>
 
       <nav className="glass-nav fixed left-1/2 top-5 z-40 flex w-[min(920px,calc(100%-2rem))] -translate-x-1/2 items-center justify-between rounded-full px-5 py-3 shadow-soft">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold text-softly-text">
