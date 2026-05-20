@@ -1,0 +1,111 @@
+import type { Budget, FinancialContext, SavingsGoal, Transaction } from "@/types";
+
+export const demoTransactions: Transaction[] = [
+  {
+    id: "txn_001",
+    amount: 1450,
+    type: "expense",
+    category: "food_dining",
+    subcategory: "Dining out",
+    description: "Dinner with friends",
+    date: "2026-05-02",
+    isRecurring: false,
+    importedFrom: "manual",
+    createdAt: "2026-05-02T20:12:00.000Z",
+    updatedAt: "2026-05-02T20:12:00.000Z",
+  },
+  {
+    id: "txn_002",
+    amount: 799,
+    type: "expense",
+    category: "subscriptions",
+    description: "Streaming bundle",
+    date: "2026-05-04",
+    isRecurring: true,
+    importedFrom: "manual",
+    createdAt: "2026-05-04T08:10:00.000Z",
+    updatedAt: "2026-05-04T08:10:00.000Z",
+  },
+  {
+    id: "txn_003",
+    amount: 4200,
+    type: "expense",
+    category: "shopping",
+    description: "Shoes and shirt",
+    date: "2026-05-07",
+    isRecurring: false,
+    importedFrom: "manual",
+    createdAt: "2026-05-07T16:02:00.000Z",
+    updatedAt: "2026-05-07T16:02:00.000Z",
+  },
+  {
+    id: "txn_004",
+    amount: 2200,
+    type: "expense",
+    category: "transport",
+    description: "Cabs and metro",
+    date: "2026-05-10",
+    isRecurring: false,
+    importedFrom: "manual",
+    createdAt: "2026-05-10T09:12:00.000Z",
+    updatedAt: "2026-05-10T09:12:00.000Z",
+  },
+  {
+    id: "txn_005",
+    amount: 60000,
+    type: "income",
+    category: "income",
+    description: "Monthly salary",
+    date: "2026-05-01",
+    isRecurring: true,
+    importedFrom: "manual",
+    createdAt: "2026-05-01T09:00:00.000Z",
+    updatedAt: "2026-05-01T09:00:00.000Z",
+  },
+  {
+    id: "txn_006",
+    amount: 12500,
+    type: "expense",
+    category: "emi_loans",
+    description: "Education loan EMI",
+    date: "2026-05-12",
+    isRecurring: true,
+    importedFrom: "manual",
+    createdAt: "2026-05-12T11:00:00.000Z",
+    updatedAt: "2026-05-12T11:00:00.000Z",
+  },
+];
+
+export const demoBudget: Budget = {
+  yearMonth: "2026-05",
+  totalLimit: 42000,
+  limits: {
+    food_dining: 8000,
+    transport: 5000,
+    shopping: 6000,
+    subscriptions: 1500,
+    emi_loans: 13000,
+    travel: 4000,
+    entertainment: 3000,
+  },
+};
+
+export const demoGoals: SavingsGoal[] = [
+  {
+    id: "goal_001",
+    title: "Europe Trip Fund",
+    targetAmount: 180000,
+    currentAmount: 42000,
+    targetDate: "2026-12-31",
+    category: "travel",
+    status: "active",
+  },
+];
+
+export const demoFinancialContext: FinancialContext = {
+  monthlyIncome: 60000,
+  currency: "INR",
+  transactions: demoTransactions,
+  budget: demoBudget,
+  goals: demoGoals,
+};

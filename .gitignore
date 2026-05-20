@@ -1,0 +1,10 @@
+.env.local
+.env
+node_modules
+.next
+out
+dist
+*.log
+tsconfig.tsbuildinfo
+
+.vercel
